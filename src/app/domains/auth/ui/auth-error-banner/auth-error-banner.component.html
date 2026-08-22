@@ -1,0 +1,11 @@
+@if (message()) {
+  <div
+    role="alert"
+    class="mb-6 flex items-start gap-2 rounded-lg bg-red-50 border border-red-200 px-4 py-3"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-red-500 shrink-0" viewBox="0 0 20 20" fill="currentColor">
+      <path fill-rule="evenodd" d="M18 10A8 8 0 11 2 10a8 8 0 0116 0zm-8-5a1 1 0 00-1 1v4a1 1 0 002 0V6a1 1 0 00-1-1zm0 9a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+    </svg>
+    <p class="text-sm text-red-700">{{ message() }}</p>
+  </div>
+}

@@ -1,5 +1,12 @@
 import { Routes } from '@angular/router';
 
+/**
+ * Root route table.
+ *
+ * This file only *mounts* domains at paths — it never lists individual
+ * screens. Each domain publishes its own `*.routes.ts`, so adding a screen is
+ * a change inside that domain and nowhere else.
+ */
 export const routes: Routes = [
   {
     path: '',
@@ -7,15 +14,20 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
-    path: 'login',
-    loadComponent: () =>
-      import('./features/auth/login/login.component').then(m => m.LoginComponent),
+    path: '',
+    loadChildren: () => import('@auth/auth.routes').then(m => m.AUTH_ROUTES),
+  },
+  {
+    path: 'home',
+    loadChildren: () => import('@home/home.routes').then(m => m.HOME_ROUTES),
   },
   {
     path: 'questionnaire',
-    loadComponent: () =>
-      import('./features/questionnaire/questionnaire-list/questionnaire-list.component').then(
-        m => m.QuestionnaireListComponent
-      ),
+    loadChildren: () =>
+      import('@questionnaire/questionnaire.routes').then(m => m.QUESTIONNAIRE_ROUTES),
+  },
+  {
+    path: '**',
+    redirectTo: 'login',
   },
 ];

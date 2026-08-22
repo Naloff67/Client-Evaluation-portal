@@ -1,5 +1,7 @@
 import { Injectable, computed, signal } from '@angular/core';
 
+import { validateCredentials } from '@auth/util';
+
 import { AuthState, Credentials, User } from './auth.model';
 
 /**
@@ -35,15 +37,16 @@ export class AuthService {
    * the resulting profile into a `User`.
    */
   async login({ email, password }: Credentials): Promise<boolean> {
+    const problem = validateCredentials({ email, password });
+    if (problem) {
+      this.fail(problem);
+      return false;
+    }
+
     this.state.update(s => ({ ...s, status: 'pending', error: null }));
 
     // --- Stub: simulate a network round-trip. Remove once Keycloak is wired. ---
     await new Promise(resolve => setTimeout(resolve, 600));
-
-    if (!email || !password) {
-      this.fail('Email and password are required.');
-      return false;
-    }
 
     const user: User = {
       id: 'stub-1',
